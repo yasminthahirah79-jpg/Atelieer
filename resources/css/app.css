@@ -1,0 +1,112 @@
+@import 'tailwindcss';
+
+/* Font dilayani dari server sendiri (paket npm @fontsource) */
+@import '@fontsource/cormorant-garamond/300.css';
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/400-italic.css';
+@import '@fontsource-variable/instrument-sans';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* ========== DESIGN TOKENS ATELIER (sama dengan Figma Variables) ========== */
+@theme {
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+
+    --color-ivory: #F8F5EF;
+    --color-cream: #EEE8DE;
+    --color-muted-beige: #D8CBBE;
+    --color-taupe: #B5A493;
+    --color-soft-brown: #8A7565;
+    --color-espresso: #352B26;
+    --color-espresso-soft: #5C4E45;
+    --color-espresso-hover: #4A3D36;
+    --color-paper: #FDFBF7;
+
+    --color-status-good-bg: #DDE2D3;
+    --color-status-good-text: #3F4A33;
+    --color-status-fair-bg: #EBDDBF;
+    --color-status-fair-text: #6B5320;
+    --color-status-poor-bg: #E8CFC4;
+    --color-status-poor-text: #7A3B27;
+    --color-status-off-bg: #E4DED6;
+    --color-status-off-text: #5C4E45;
+
+    --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+    --shadow-overlay: 0 8px 24px rgba(53, 43, 38, 0.10);
+    --radius-sm: 2px;
+    --radius-md: 4px;
+}
+
+/* ========== GAYA DASAR ========== */
+@layer base {
+    html {
+        @apply bg-ivory;
+    }
+    body {
+        @apply bg-ivory text-espresso font-sans antialiased;
+    }
+    h1, h2, h3, h4 {
+        @apply font-display font-light;
+    }
+    ::selection {
+        background-color: var(--color-muted-beige);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+/* ========== KOMPONEN DASAR ========== */
+@layer components {
+    /* Tombol */
+    .btn {
+        @apply inline-flex h-10 items-center justify-center rounded-sm px-6 text-sm tracking-wide transition-colors duration-200 ease-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-taupe;
+    }
+    .btn-primary {
+        @apply bg-espresso text-ivory hover:bg-espresso-hover;
+    }
+    .btn-secondary {
+        @apply border border-espresso text-espresso hover:bg-cream;
+    }
+    .btn-light {
+        @apply bg-ivory text-espresso hover:bg-cream;
+    }
+
+    /* Tautan tersier: garis bawah memanjang saat hover */
+    .link-underline {
+        @apply relative inline-block;
+    }
+    .link-underline::after {
+        content: '';
+        @apply absolute -bottom-1 left-0 h-px w-full origin-left scale-x-50 bg-current transition-transform duration-300 ease-soft;
+    }
+    .link-underline:hover::after {
+        @apply scale-x-100;
+    }
+
+    /* Tata letak landing */
+    .container-atelier {
+        @apply mx-auto w-full max-w-[1200px] px-5 md:px-8 xl:px-0;
+    }
+    .section-space {
+        @apply py-24 md:py-40;
+    }
+    .eyebrow {
+        @apply text-xs uppercase tracking-[0.12em] text-espresso-soft;
+    }
+
+    /* Navbar: transparan di atas, ivory + garis tipis setelah scroll */
+    .navbar {
+        @apply fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors duration-300 ease-soft;
+    }
+    .navbar.is-scrolled {
+        @apply border-muted-beige bg-ivory/90 backdrop-blur;
+    }
+}

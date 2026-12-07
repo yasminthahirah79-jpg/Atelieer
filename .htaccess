@@ -1,0 +1,6 @@
+# Memudahkan akses via http://localhost/ATELIER jika folder diletakkan di htdocs XAMPP.
+# Disarankan tetap memakai: php artisan serve
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

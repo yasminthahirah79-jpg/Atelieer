@@ -1,0 +1,11 @@
+/* ATELIER — Design tokens: Futuristic Organic Luxury */
+:root {
+    --deep-olive: #343B2D;
+    --soft-olive: #74785C;
+    --butter-cream: #F4EEDC;
+    --warm-sand: #D6C99F;
+    --champagne: #B9A477;
+    --obsidian: #22231F;
+    --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
